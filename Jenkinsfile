@@ -7,17 +7,17 @@ pipeline {
     }
 
     stages {
-        stage('1. Test') {
-            steps {
-                echo 'Running automated tests...'
-                sh 'docker run --rm -v "/home/ruba/ci-cd-flask-lab":/app -w /app python:3.11-slim python test_app.py'
-            }
-        }
-
-        stage('2. Build') {
+        stage('1. Build') {
             steps {
                 echo 'Building Docker image...'
                 sh "docker build -t ${APP_IMAGE} ."
+            }
+        }
+
+        stage('2. Test') {
+            steps {
+                echo 'Running automated tests inside built image...'
+                sh "docker run --rm ${APP_IMAGE} python test_app.py"
             }
         }
 
